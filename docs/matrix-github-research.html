@@ -1,0 +1,517 @@
+<!doctype html>
+<html lang="zh">
+<head>
+<meta charset="utf-8">
+<title>手机矩阵 · GitHub 项目调研汇总</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<style>
+:root{
+  --bg:#08060f;--surface:#1c1735;--surface-2:#26204a;--line:#2f2854;
+  --purple:#7c3aed;--purple-2:#a78bfa;--gold:#f59e0b;--gold-2:#fde68a;
+  --green:#34d399;--red:#f87171;--orange:#fb923c;--blue:#60a5fa;
+  --text:#e5e7eb;--text-dim:#9ca3af;--text-dimer:#6b7280;
+}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0;background:var(--bg);color:var(--text);
+  font-family:-apple-system,BlinkMacSystemFont,'Segoe UI','PingFang SC',sans-serif;
+  line-height:1.65;font-size:15px}
+body{background:
+  radial-gradient(1200px 600px at 80% -5%,rgba(124,58,237,.2),transparent 60%),
+  radial-gradient(800px 400px at 5% 100%,rgba(96,165,250,.1),transparent 60%),
+  var(--bg);min-height:100vh;padding:48px 24px 80px}
+.container{max-width:1320px;margin:0 auto}
+
+/* hero */
+.hero{text-align:center;margin:0 auto 52px;max-width:860px}
+.hero .eyebrow{display:inline-block;padding:5px 14px;border-radius:999px;font-size:11px;
+  letter-spacing:2px;text-transform:uppercase;font-weight:600;color:var(--blue);
+  background:rgba(96,165,250,.1);border:1px solid rgba(96,165,250,.3);margin-bottom:18px}
+.hero h1{font-size:42px;font-weight:800;letter-spacing:-1px;margin:0 0 14px;
+  background:linear-gradient(120deg,#fff,#a78bfa 50%,#60a5fa);
+  -webkit-background-clip:text;-webkit-text-fill-color:transparent;line-height:1.15}
+.hero p{color:var(--text-dim);font-size:15px;margin:0}
+
+/* tab nav */
+.tabs{display:flex;gap:8px;margin-bottom:28px;flex-wrap:wrap;border-bottom:1px solid var(--line);padding-bottom:0}
+.tab{padding:10px 20px;border-radius:10px 10px 0 0;font-size:13px;font-weight:600;cursor:pointer;
+  border:1px solid transparent;border-bottom:none;transition:all .2s;color:var(--text-dim);
+  background:transparent;margin-bottom:-1px;position:relative}
+.tab:hover{color:var(--text);background:rgba(167,139,250,.08)}
+.tab.active{color:var(--text);background:var(--surface);border-color:var(--line);
+  border-bottom-color:var(--surface)}
+.tab .badge{display:inline-block;margin-left:6px;font-size:10px;padding:1px 6px;
+  border-radius:999px;background:rgba(167,139,250,.2);color:var(--purple-2)}
+
+.panel{display:none}.panel.active{display:block;animation:fade .3s ease}
+@keyframes fade{from{opacity:0;transform:translateY(4px)}to{opacity:1;transform:none}}
+
+/* project cards */
+.projects{display:grid;grid-template-columns:repeat(auto-fill,minmax(340px,1fr));gap:16px;margin-bottom:32px}
+@media(max-width:720px){.projects{grid-template-columns:1fr}}
+
+.card{background:linear-gradient(155deg,#1c1735,#241c46);border:1px solid rgba(167,139,250,.2);
+  border-radius:14px;padding:20px;position:relative;transition:all .25s}
+.card:hover{transform:translateY(-2px);border-color:rgba(167,139,250,.45);
+  box-shadow:0 12px 40px -8px rgba(124,58,237,.4)}
+.card.star{border-color:rgba(245,158,11,.35)}
+.card.star::before{content:"⭐ 重点";position:absolute;top:14px;right:14px;
+  font-size:10px;font-weight:700;letter-spacing:1px;color:var(--gold);
+  background:rgba(245,158,11,.15);padding:3px 8px;border-radius:6px;border:1px solid rgba(245,158,11,.3)}
+.card.dead{opacity:.55}
+.card.dead::before{content:"⚠ 停维护";position:absolute;top:14px;right:14px;
+  font-size:10px;font-weight:700;color:var(--red);
+  background:rgba(248,113,113,.1);padding:3px 8px;border-radius:6px;border:1px solid rgba(248,113,113,.3)}
+
+.card .name{font-size:16px;font-weight:700;margin:0 0 4px;display:flex;align-items:center;gap:8px}
+.card .name a{color:var(--purple-2);text-decoration:none}
+.card .name a:hover{color:var(--gold-2)}
+.card .stars{font-size:11px;color:var(--gold);font-variant-numeric:tabular-nums;font-weight:600}
+.card .desc{font-size:13px;color:var(--text-dim);margin:8px 0 12px;line-height:1.55}
+.card .tags{display:flex;gap:6px;flex-wrap:wrap}
+.tag{font-size:10.5px;padding:3px 9px;border-radius:6px;font-weight:600;border:1px solid}
+.tag.ios{color:#60a5fa;background:rgba(96,165,250,.1);border-color:rgba(96,165,250,.25)}
+.tag.android{color:#34d399;background:rgba(52,211,153,.1);border-color:rgba(52,211,153,.25)}
+.tag.mac{color:#a78bfa;background:rgba(167,139,250,.1);border-color:rgba(167,139,250,.25)}
+.tag.browser{color:#fb923c;background:rgba(251,146,60,.1);border-color:rgba(251,146,60,.25)}
+.tag.risk-high{color:#f87171;background:rgba(248,113,113,.1);border-color:rgba(248,113,113,.25)}
+.tag.risk-mid{color:#fb923c;background:rgba(251,146,60,.1);border-color:rgba(251,146,60,.25)}
+.tag.risk-low{color:#34d399;background:rgba(52,211,153,.1);border-color:rgba(52,211,153,.25)}
+.tag.paid{color:#fde68a;background:rgba(253,230,138,.08);border-color:rgba(253,230,138,.25)}
+.card .updated{font-size:11px;color:var(--text-dimer);margin-top:10px}
+
+/* verdict box */
+.verdict{background:linear-gradient(135deg,rgba(52,211,153,.08),rgba(96,165,250,.06));
+  border:1px solid rgba(52,211,153,.25);border-radius:14px;padding:22px 26px;margin-bottom:28px}
+.verdict h3{margin:0 0 10px;font-size:16px;font-weight:700;color:var(--green)}
+.verdict p{margin:0;color:var(--text-dim);font-size:13.5px;line-height:1.65}
+.verdict strong{color:var(--text)}
+
+.warn-box{background:rgba(251,146,60,.07);border:1px solid rgba(251,146,60,.3);
+  border-radius:14px;padding:20px 24px;margin-bottom:28px}
+.warn-box h3{margin:0 0 8px;font-size:15px;font-weight:700;color:var(--orange)}
+.warn-box p{margin:0;color:var(--text-dim);font-size:13px;line-height:1.6}
+
+/* matrix table */
+.matrix-wrap{overflow-x:auto;margin-bottom:28px}
+table.matrix{width:100%;border-collapse:collapse;font-size:13px;min-width:900px}
+table.matrix th{padding:12px 14px;text-align:left;font-size:10.5px;letter-spacing:1.5px;
+  text-transform:uppercase;color:var(--text-dimer);font-weight:700;
+  background:rgba(8,6,15,.5);border-bottom:2px solid var(--line)}
+table.matrix td{padding:12px 14px;border-bottom:1px solid rgba(47,40,84,.5);color:var(--text-dim)}
+table.matrix td:first-child{color:var(--text);font-weight:600}
+table.matrix tr:hover td{background:rgba(124,58,237,.06)}
+.ok{color:var(--green);font-weight:700}
+.no{color:var(--red);opacity:.7}
+.mid{color:var(--orange)}
+.hl{color:var(--gold-2);font-weight:700}
+
+/* plan section */
+.plan-rec{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-bottom:32px}
+@media(max-width:900px){.plan-rec{grid-template-columns:1fr}}
+.plan-rec .step{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:20px}
+.plan-rec .step .num{font-size:28px;font-weight:800;
+  background:linear-gradient(120deg,#a78bfa,#60a5fa);
+  -webkit-background-clip:text;-webkit-text-fill-color:transparent;line-height:1}
+.plan-rec .step h4{margin:8px 0 6px;font-size:15px;font-weight:700}
+.plan-rec .step p{margin:0;font-size:12.5px;color:var(--text-dim);line-height:1.55}
+.plan-rec .step code{font-size:11px;background:rgba(167,139,250,.15);
+  padding:2px 6px;border-radius:4px;color:var(--purple-2)}
+
+footer{text-align:center;margin-top:56px;color:var(--text-dimer);font-size:12px}
+footer code{background:rgba(167,139,250,.1);padding:2px 6px;border-radius:4px;
+  color:var(--purple-2);font-size:11px}
+</style>
+</head>
+<body>
+<div class="container">
+
+<header class="hero">
+  <span class="eyebrow">GitHub 调研 · 2026-05-20</span>
+  <h1>手机矩阵 · 开源项目全景</h1>
+  <p>4 个方向并行搜索：Android 群控 / iOS 自动化 / TT+Amazon 工具 / 云手机模拟器<br>
+  业务目标：TikTok Shop + Amazon 测评 + TT/IG 保号矩阵（50 台）</p>
+</header>
+
+<div class="tabs">
+  <div class="tab active" onclick="showTab('summary')">📊 总结 &amp; 建议</div>
+  <div class="tab" onclick="showTab('android')">🤖 Android 群控 <span class="badge">10</span></div>
+  <div class="tab" onclick="showTab('ios')">🍎 iOS 自动化 <span class="badge">7</span></div>
+  <div class="tab" onclick="showTab('ttkz')">📱 TT/Amazon 工具 <span class="badge">10</span></div>
+  <div class="tab" onclick="showTab('cloud')">☁️ 云手机/模拟器 <span class="badge">6</span></div>
+</div>
+
+<!-- ==================== SUMMARY ==================== -->
+<div class="panel active" id="panel-summary">
+
+  <div class="verdict">
+    <h3>🎯 核心结论（直接用）</h3>
+    <p>
+      <strong>1 个必装项目：</strong> <a href="https://github.com/tikmatrix/tikmatrix-desktop" style="color:var(--gold-2)" target="_blank">tikmatrix-desktop</a> — 这就是在做你要做的事，PC 控制 N 台 Android 手机矩阵，专为 TikTok 养号/发帖。<br><br>
+      <strong>1 个浏览器控制方案（你说的那个）：</strong> <a href="https://github.com/NetrisTV/ws-scrcpy" style="color:var(--gold-2)" target="_blank">ws-scrcpy</a> — 浏览器直接控制 Android 手机，不需要装客户端，就是"浏览器里的模拟器"感觉。<br><br>
+      <strong>iOS + Android 统一管理：</strong> <a href="https://github.com/shamanec/GADS" style="color:var(--gold-2)" target="_blank">GADS</a> — 同时支持 iOS 和 Android 的轻量设备农场，最近很活跃。<br><br>
+      <strong>云手机不推荐自建：</strong> redroid/Waydroid 在 Mac 上跑不了，Play Integrity 过不了，TikTok 识别率极高。商业云手机（GeeLark $30/台/月）有可行性但成本高且仍有风险。
+    </p>
+  </div>
+
+  <h2 style="margin:0 0 16px;font-size:20px;font-weight:700">方案对比矩阵</h2>
+  <div class="matrix-wrap">
+    <table class="matrix">
+      <thead>
+        <tr>
+          <th>方案</th>
+          <th>代表项目</th>
+          <th>Mac 支持</th>
+          <th>iOS</th>
+          <th>Android</th>
+          <th>TT Shop 风控</th>
+          <th>Amazon 风控</th>
+          <th>成本</th>
+          <th>推荐度</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>真实 iPhone（Plan A）</td>
+          <td>GADS + pymobiledevice3</td>
+          <td class="ok">✓</td>
+          <td class="ok">✓</td>
+          <td class="no">✗</td>
+          <td class="ok">最低</td>
+          <td class="ok">最低</td>
+          <td>$10,250 一次性</td>
+          <td class="hl">★★★★★</td>
+        </tr>
+        <tr>
+          <td>Android 手机 + scrcpy 群控</td>
+          <td>QtScrcpy / escrcpy</td>
+          <td class="ok">✓</td>
+          <td class="no">✗</td>
+          <td class="ok">✓</td>
+          <td class="mid">中</td>
+          <td class="mid">中高</td>
+          <td>~$1,500（10台Pixel）</td>
+          <td class="hl">★★★★</td>
+        </tr>
+        <tr>
+          <td>浏览器控制 Android（ws-scrcpy）</td>
+          <td>ws-scrcpy</td>
+          <td class="ok">✓（浏览器）</td>
+          <td class="no">✗</td>
+          <td class="ok">✓</td>
+          <td class="mid">中</td>
+          <td class="mid">中高</td>
+          <td>免费（需 Android 真机）</td>
+          <td class="hl">★★★★</td>
+        </tr>
+        <tr>
+          <td>iOS + Android 统一农场</td>
+          <td>GADS</td>
+          <td class="ok">✓</td>
+          <td class="ok">✓</td>
+          <td class="ok">✓</td>
+          <td class="ok">低（iOS）</td>
+          <td class="ok">低（iOS）</td>
+          <td>免费开源 + 设备成本</td>
+          <td class="hl">★★★★★</td>
+        </tr>
+        <tr>
+          <td>TikTok 矩阵专用工具</td>
+          <td>tikmatrix-desktop</td>
+          <td class="ok">✓</td>
+          <td class="no">✗</td>
+          <td class="ok">✓（ADB）</td>
+          <td class="mid">中（需配合真机）</td>
+          <td>不适用</td>
+          <td>部分付费</td>
+          <td class="hl">★★★★</td>
+        </tr>
+        <tr>
+          <td>商业云手机</td>
+          <td>GeeLark / DuoPlus</td>
+          <td class="ok">✓（Web）</td>
+          <td class="no">✗</td>
+          <td class="ok">✓</td>
+          <td class="mid">中（数据中心IP）</td>
+          <td class="mid">中高</td>
+          <td>$30/台/月 × 50 = $1,500/月</td>
+          <td class="mid">★★★</td>
+        </tr>
+        <tr>
+          <td>开源云手机（redroid）</td>
+          <td>redroid（Docker）</td>
+          <td class="no">✗（Linux 宿主）</td>
+          <td class="no">✗</td>
+          <td class="ok">✓</td>
+          <td class="no">极高（Pass Integrity 失败）</td>
+          <td class="no">极高</td>
+          <td>VPS $30-80/实例/月</td>
+          <td class="no">★（不推荐）</td>
+        </tr>
+        <tr>
+          <td>Chrome 模拟（浏览器DevTools）</td>
+          <td>Chrome DevTools</td>
+          <td class="ok">✓</td>
+          <td class="no">✗</td>
+          <td class="no">✗</td>
+          <td class="no">不可用（App 不能跑）</td>
+          <td class="no">不可用</td>
+          <td>免费</td>
+          <td class="no">✗ 排除</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h2 style="margin:0 0 16px;font-size:20px;font-weight:700">🚀 下一步行动（按优先级）</h2>
+  <div class="plan-rec">
+    <div class="step">
+      <div class="num">01</div>
+      <h4>先跑 tikmatrix-desktop</h4>
+      <p>克隆下来，接 1 台 Android 手机测试。了解它能做什么、框架结构是什么，再决定要不要在它基础上扩展。<br>
+      <code>github.com/tikmatrix/tikmatrix-desktop</code></p>
+    </div>
+    <div class="step">
+      <div class="num">02</div>
+      <h4>跑 ws-scrcpy（浏览器控制）</h4>
+      <p>Docker 一键启动，浏览器控制 Android，这就是"浏览器里看手机"的那种感觉。接 1 台 Pixel 试试操作延迟和稳定性。<br>
+      <code>github.com/NetrisTV/ws-scrcpy</code></p>
+    </div>
+    <div class="step">
+      <div class="num">03</div>
+      <h4>评估 GADS（iOS + Android 统管）</h4>
+      <p>最近活跃度高，同时支持 iPhone 和 Android，与 Plan A（全 iPhone）完美契合。接 1 台 iPhone 测 Web 远控是否好用。<br>
+      <code>github.com/shamanec/GADS</code></p>
+    </div>
+  </div>
+
+  <div class="warn-box">
+    <h3>⚠️ 关于"浏览器模拟器"的澄清</h3>
+    <p>
+      浏览器端有两种完全不同的东西：<br>
+      <strong>① Chrome DevTools 手机模式</strong> → 只是 UA 伪装 + 屏幕尺寸，TikTok/Amazon App 根本跑不了，排除。<br>
+      <strong>② ws-scrcpy / GADS / DeviceFarmer</strong> → 浏览器作为"控制面板"，实际操作的是真实的 Android 手机（通过 ADB 桥接）。这个可行，你说的应该是这类。
+    </p>
+  </div>
+
+</div>
+
+<!-- ==================== ANDROID ==================== -->
+<div class="panel" id="panel-android">
+  <div class="verdict">
+    <h3>Android 群控方向总结</h3>
+    <p><strong>最推荐：escrcpy（Electron GUI）+ QtScrcpy（群控同步）</strong>，两个都是 scrcpy 封装，Mac 原生支持，批量广播输入。<strong>ws-scrcpy</strong> 是浏览器版，符合"浏览器控制"需求。<strong>GADS</strong> 是唯一同时支持 iOS 的选项。</p>
+  </div>
+  <div class="projects">
+
+    <div class="card star">
+      <div class="name"><a href="https://github.com/barry-ran/QtScrcpy" target="_blank">QtScrcpy</a> <span class="stars">⭐ 29,569</span></div>
+      <div class="desc">scrcpy 的 Qt GUI 封装，内置<strong>群控模式</strong>，可同时控制多台 Android 并同步操作，矩阵场景最成熟。</div>
+      <div class="tags"><span class="tag android">Android</span><span class="tag mac">Mac ✓</span></div>
+      <div class="updated">更新：2026-04-03</div>
+    </div>
+
+    <div class="card star">
+      <div class="name"><a href="https://github.com/viarotel-org/escrcpy" target="_blank">escrcpy</a> <span class="stars">⭐ 9,943</span></div>
+      <div class="desc">Electron GUI 封装 scrcpy，多设备同窗口管理、广播输入、批量截图/装包，UI 最现代，适合日常运营。</div>
+      <div class="tags"><span class="tag android">Android</span><span class="tag mac">Mac ✓</span></div>
+      <div class="updated">更新：2026-05-19（活跃）</div>
+    </div>
+
+    <div class="card star">
+      <div class="name"><a href="https://github.com/NetrisTV/ws-scrcpy" target="_blank">ws-scrcpy</a> <span class="stars">⭐ 2,418</span></div>
+      <div class="desc"><strong>浏览器端控制 Android</strong>，无需安装客户端，通过 WebSocket 远程控制，符合"浏览器里看手机"需求。</div>
+      <div class="tags"><span class="tag android">Android</span><span class="tag browser">浏览器</span><span class="tag mac">Mac ✓</span></div>
+      <div class="updated">更新：2026-02-13</div>
+    </div>
+
+    <div class="card star">
+      <div class="name"><a href="https://github.com/shamanec/GADS" target="_blank">GADS</a> <span class="stars">⭐ 289</span></div>
+      <div class="desc">轻量自托管设备农场，<strong>同时支持 iOS 和 Android</strong>，远程控制 + Appium 测试，唯一两者皆支持的方案。</div>
+      <div class="tags"><span class="tag ios">iOS ✓</span><span class="tag android">Android</span><span class="tag mac">Mac ✓</span></div>
+      <div class="updated">更新：2026-05-17（非常活跃）</div>
+    </div>
+
+    <div class="card">
+      <div class="name"><a href="https://github.com/Genymobile/scrcpy" target="_blank">scrcpy（原版）</a> <span class="stars">⭐ 142,076</span></div>
+      <div class="desc">命令行控制 Android，USB/Wi-Fi，可多实例并行，是所有 GUI 封装的底层引擎。</div>
+      <div class="tags"><span class="tag android">Android</span><span class="tag mac">Mac ✓</span></div>
+      <div class="updated">更新：2026-05-19</div>
+    </div>
+
+    <div class="card">
+      <div class="name"><a href="https://github.com/DeviceFarmer/stf" target="_blank">DeviceFarmer/STF</a> <span class="stars">⭐ 4,424</span></div>
+      <div class="desc">OpenSTF 社区 fork，Web 浏览器管理 Android 设备农场，适合 50 台以上规模统一管理界面。</div>
+      <div class="tags"><span class="tag android">Android</span><span class="tag browser">浏览器</span><span class="tag mac">Mac ✓</span></div>
+      <div class="updated">更新：2026-03-01</div>
+    </div>
+
+    <div class="card dead">
+      <div class="name"><a href="https://github.com/openstf/stf" target="_blank">OpenSTF（原版）</a> <span class="stars">⭐ 13,877</span></div>
+      <div class="desc">经典设备农场，已停止维护（2023），用 DeviceFarmer fork 替代。</div>
+      <div class="tags"><span class="tag android">Android</span></div>
+      <div class="updated">停止维护：2023-05-31</div>
+    </div>
+
+  </div>
+</div>
+
+<!-- ==================== iOS ==================== -->
+<div class="panel" id="panel-ios">
+  <div class="verdict">
+    <h3>iOS 自动化方向总结</h3>
+    <p><strong>推荐组合：libimobiledevice（设备连接层）+ pymobiledevice3（Python 控制）+ appium/WDA（UI 自动化）</strong>。关键约束：50 台矩阵需 $99/年 Apple Developer 账号。tidevice（阿里）已停维护，不要用。</p>
+  </div>
+  <div class="projects">
+
+    <div class="card star">
+      <div class="name"><a href="https://github.com/libimobiledevice/libimobiledevice" target="_blank">libimobiledevice</a> <span class="stars">⭐ 7,922</span></div>
+      <div class="desc">C 库，无需越狱直接与 iOS 设备通信（文件/备份/App/截图），<strong>明确声明不需要 Developer 账号</strong>，基础连接层首选。</div>
+      <div class="tags"><span class="tag ios">iOS ✓</span><span class="tag mac">Mac ✓</span><span class="tag risk-low">无需越狱</span></div>
+      <div class="updated">更新：2025-11-28</div>
+    </div>
+
+    <div class="card star">
+      <div class="name"><a href="https://github.com/doronz88/pymobiledevice3" target="_blank">pymobiledevice3</a> <span class="stars">⭐ 2,339</span></div>
+      <div class="desc">纯 Python 3，iOS 设备控制，支持设备发现/端口转发/App 管理/文件/网络抓包，tidevice 的现代替代品。</div>
+      <div class="tags"><span class="tag ios">iOS ✓</span><span class="tag mac">Mac ✓</span><span class="tag risk-low">活跃维护</span></div>
+      <div class="updated">更新：2026-05-18（非常活跃）</div>
+    </div>
+
+    <div class="card star">
+      <div class="name"><a href="https://github.com/appium/appium" target="_blank">appium</a> <span class="stars">⭐ 21,547</span></div>
+      <div class="desc">跨平台移动自动化框架，iOS/Android/macOS 均支持，业界标准。<strong>需 Apple Developer 账号</strong>（XCUITest 驱动）。</div>
+      <div class="tags"><span class="tag ios">iOS ✓</span><span class="tag android">Android</span><span class="tag mac">Mac ✓</span><span class="tag paid">需开发者账号</span></div>
+      <div class="updated">更新：2026-05-19（活跃）</div>
+    </div>
+
+    <div class="card">
+      <div class="name"><a href="https://github.com/appium/WebDriverAgent" target="_blank">WebDriverAgent</a> <span class="stars">⭐ 1,670</span></div>
+      <div class="desc">在 iOS 设备上运行的 WebDriver 服务端，appium iOS 驱动的底层核心，通过 XCTest 实现远程 UI 控制。</div>
+      <div class="tags"><span class="tag ios">iOS ✓</span><span class="tag mac">Mac ✓</span><span class="tag paid">需开发者账号</span></div>
+      <div class="updated">更新：2026-05-20</div>
+    </div>
+
+    <div class="card">
+      <div class="name"><a href="https://github.com/facebook/idb" target="_blank">idb（Facebook）</a> <span class="stars">⭐ 5,078</span></div>
+      <div class="desc">iOS 开发调试桥，Mac companion + Python 客户端，暴露 Xcode 私有 API。Facebook 内部工具，文档稀疏。</div>
+      <div class="tags"><span class="tag ios">iOS ✓</span><span class="tag mac">Mac 专用</span><span class="tag paid">需 Xcode</span></div>
+      <div class="updated">更新：2026-05-20</div>
+    </div>
+
+    <div class="card dead">
+      <div class="name"><a href="https://github.com/alibaba/tidevice" target="_blank">tidevice（阿里）</a> <span class="stars">⭐ 2,603</span></div>
+      <div class="desc">Python 控制 iOS 设备，截图/App 安装/性能监控。<strong>已停止维护（2025-11）</strong>，用 pymobiledevice3 替代。</div>
+      <div class="tags"><span class="tag ios">iOS ✓</span><span class="tag mac">Mac ✓</span></div>
+      <div class="updated">⚠️ 停止维护：2025-11-21</div>
+    </div>
+
+  </div>
+</div>
+
+<!-- ==================== TT/Amazon ==================== -->
+<div class="panel" id="panel-ttkz">
+  <div class="verdict">
+    <h3>TT/Amazon 工具方向总结</h3>
+    <p><strong>tikmatrix-desktop 是最相关的项目</strong>，直接跑 ADB 控制 Android 手机矩阵养号。CloakBrowser（17k stars）是最成熟的指纹浏览器开源方案。Amazon 自动化 GitHub 上的项目普遍过时，不建议直接用。</p>
+  </div>
+  <div class="projects">
+
+    <div class="card star">
+      <div class="name"><a href="https://github.com/tikmatrix/tikmatrix-desktop" target="_blank">tikmatrix-desktop</a> <span class="stars">⭐ 342</span></div>
+      <div class="desc"><strong>PC 控制 Android 手机矩阵，专为 TikTok 养号/发帖</strong>，ADB 控制，1 台电脑管 N 台手机，自动养号/注册/发帖。最贴近你的场景。</div>
+      <div class="tags"><span class="tag android">Android</span><span class="tag mac">Mac ✓</span><span class="tag risk-mid">封号率：中</span></div>
+      <div class="updated">更新：2026-05-17（活跃）</div>
+    </div>
+
+    <div class="card star">
+      <div class="name"><a href="https://github.com/CloakHQ/CloakBrowser" target="_blank">CloakBrowser</a> <span class="stars">⭐ 17,585</span></div>
+      <div class="desc">C++ 源码级指纹修改 Chromium，30/30 反检测测试全过，AdsPower 的开源替代，Playwright 直接替换。桌面端。</div>
+      <div class="tags"><span class="tag browser">浏览器</span><span class="tag mac">Mac ✓</span><span class="tag risk-low">反检测强</span></div>
+      <div class="updated">更新：2026-05-20（非常活跃）</div>
+    </div>
+
+    <div class="card">
+      <div class="name"><a href="https://github.com/daijro/camoufox" target="_blank">camoufox</a> <span class="stars">⭐ 8,551</span></div>
+      <div class="desc">Firefox 内核反检测浏览器，引擎级伪装，Python API，支持代理轮换。CloakBrowser 的 Firefox 系替代。</div>
+      <div class="tags"><span class="tag browser">浏览器</span><span class="tag mac">Mac ✓</span><span class="tag risk-low">反检测强</span></div>
+      <div class="updated">更新：2026-05-15</div>
+    </div>
+
+    <div class="card">
+      <div class="name"><a href="https://github.com/gitroomhq/postiz-app" target="_blank">postiz-app</a> <span class="stars">⭐ 30,545</span></div>
+      <div class="desc">多平台社交媒体调度发布，TikTok/IG/X 等 10+ 平台，AI 内容生成，可自托管。内容发布层，不做账号养护。</div>
+      <div class="tags"><span class="tag android">TT/IG</span><span class="tag mac">Mac ✓</span></div>
+      <div class="updated">更新：2026-05-19</div>
+    </div>
+
+    <div class="card dead">
+      <div class="name"><a href="https://github.com/kkapuria3/FREE-Amazon-BUY-Bot" target="_blank">FREE-Amazon-BUY-Bot</a> <span class="stars">⭐ 380</span></div>
+      <div class="desc">Selenium 自动搜索+加购+结账，2023 年停更，<strong>Amazon 现代反爬升级后基本必封</strong>，不推荐直接用。</div>
+      <div class="tags"><span class="tag risk-high">极高封号率</span></div>
+      <div class="updated">⚠️ 停止维护：2023-08-09</div>
+    </div>
+
+  </div>
+</div>
+
+<!-- ==================== CLOUD ==================== -->
+<div class="panel" id="panel-cloud">
+
+  <div class="warn-box">
+    <h3>⚠️ 关于你说的"浏览器有模拟器"</h3>
+    <p>
+      <strong>Chrome DevTools 手机模式：</strong>只是 UA + 屏幕尺寸，TikTok/Amazon App 根本无法运行，完全排除。<br>
+      <strong>ws-scrcpy / GADS：</strong>这才是"浏览器控制手机"的正确路线——浏览器只是操控界面，背后跑的是真实 Android 手机。推荐。<br>
+      <strong>redroid / Waydroid：</strong>真正的"浏览器里跑 Android"，但 Mac 上跑不了，Play Integrity 过不了，TikTok 必识别。
+    </p>
+  </div>
+
+  <div class="projects">
+
+    <div class="card star">
+      <div class="name">GeeLark <span class="stars">商业 SaaS</span></div>
+      <div class="desc">ARM 真实硬件云手机，独立设备指纹，专为 TikTok 矩阵优化，Web 控制，任何设备可访问。需配合住宅代理。</div>
+      <div class="tags"><span class="tag android">Android</span><span class="tag browser">浏览器控制</span><span class="tag paid">$29.90/台/月</span><span class="tag risk-mid">中风险</span></div>
+      <div class="updated">50 台 = $1,495/月（持续成本高）</div>
+    </div>
+
+    <div class="card">
+      <div class="name"><a href="https://github.com/remote-android/redroid-doc" target="_blank">redroid</a> <span class="stars">⭐ 5,000+</span></div>
+      <div class="desc">Docker 容器跑 ARM64 Android，支持 Android 16，商业云手机底层技术。Mac 上无法运行，Play Integrity 不稳定。</div>
+      <div class="tags"><span class="tag android">Android</span><span class="tag risk-high">Play Integrity 失败</span></div>
+      <div class="updated">Mac 不支持（Linux 宿主依赖）· 不推荐矩阵场景</div>
+    </div>
+
+    <div class="card dead">
+      <div class="name"><a href="https://github.com/waydroid/waydroid" target="_blank">Waydroid</a> <span class="stars">⭐ 11,400</span></div>
+      <div class="desc">Linux 容器跑 LineageOS，TikTok 视频播放崩溃（issue #2052），Mac 不直接支持，矩阵场景不可用。</div>
+      <div class="tags"><span class="tag risk-high">TikTok 崩溃</span></div>
+      <div class="updated">Mac 需套 UTM Linux VM · 矩阵场景不可用</div>
+    </div>
+
+    <div class="card dead">
+      <div class="name">Chrome DevTools 手机模拟</div>
+      <div class="desc">仅 UA + 屏幕尺寸，TikTok/Amazon App 无法运行，与矩阵运营完全无关。免费但毫无价值。</div>
+      <div class="tags"><span class="tag risk-high">完全不可用</span></div>
+      <div class="updated">排除</div>
+    </div>
+
+  </div>
+</div>
+
+<footer>
+  调研时间：2026-05-20 · 4 个方向并行搜索 · 文件 <code>/Users/guozhen/MailOutbound/matrix-github-research.html</code>
+</footer>
+
+</div><!-- /container -->
+
+<script>
+function showTab(id){
+  document.querySelectorAll('.tab').forEach(t=>t.classList.remove('active'));
+  document.querySelectorAll('.panel').forEach(p=>p.classList.remove('active'));
+  event.target.closest('.tab').classList.add('active');
+  document.getElementById('panel-'+id).classList.add('active');
+}
+</script>
+</body>
+</html>
