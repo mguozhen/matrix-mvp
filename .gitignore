@@ -1,0 +1,36 @@
+# Large binaries
+*.apk
+*.apkm
+*.aab
+apks/*-split/
+poc-reddit/apk/
+
+# UI debug dumps
+**/ui_dump*.xml
+**/*_dump.xml
+
+# Secrets
+credentials/
+*.env
+*.env.*
+.env
+
+# Logs
+*.log
+poc-reddit/daily.log
+
+# Mac
+.DS_Store
+
+# Python
+__pycache__/
+*.pyc
+.venv/
+venv/
+
+# IDE
+.vscode/
+.idea/
+
+# Local-only artifacts
+poc-reddit/karma_history.csv
